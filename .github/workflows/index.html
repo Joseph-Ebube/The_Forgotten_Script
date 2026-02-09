@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Forgotten Script</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-[#0b0f1a] font-serif">
+
+  <!-- THIN, DEEP GRADIENT FRAME -->
+  <div class="min-h-screen p-[6px] bg-gradient-to-br 
+              from-indigo-950 
+              via-[#1a1f3b] 
+              to-blue-950">
+
+    <!-- INNER PAGE -->
+    <div class="min-h-full bg-[#0b0f1a] text-[#e7e5df] 
+                shadow-[inset_0_0_30px_rgba(99,102,241,0.12)]">
+
+      <!-- HERO SECTION -->
+      <section class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+
+        <!-- Book Cover Section -->
+        <div class="w-full h-full">
+          <img
+            src="images/img1.png"
+            alt="The Forgotten Script Book Cover"
+            class="w-full h-full object-contain"
+          />
+        </div>
+
+        <!-- Story Introduction -->
+        <main class="flex flex-col justify-center px-8 lg:px-16 space-y-8">
+
+          <h1 class="text-4xl lg:text-5xl tracking-wide text-indigo-300">
+            The Forgotten Script
+          </h1>
+
+          <article id="typed-content" class="space-y-6">
+            <p data-type class="text-lg leading-relaxed text-[#d6d3cb]">
+              <span class="italic">The Forgotten Script</span> is a mythic, anime-inspired fantasy set in a hidden world created by humans long ago—a realm built entirely from letters and numbers.
+            </p>
+
+            <p data-type class="text-lg leading-relaxed text-[#d6d3cb]">
+              In this world, the <span class="text-indigo-300">Alphabets</span> are ancient beings, only twenty-six in number, each carrying the weight of language, sound, history, and meaning. Opposing them are the <span class="text-indigo-300">Numbers</span>, an endless race born of logic, quantity, and structure, growing infinitely through systems and equations.
+            </p>
+
+            <p data-type class="text-lg leading-relaxed text-[#d6d3cb]">
+              When humanity abandons this world, balance collapses. As infinite calculation overwhelms fragile meaning, a war erupts—story versus system. With extinction approaching, the first letter, <span class="text-indigo-300">A</span>, is sent into the human world to rediscover forgotten knowledge, where every word carries power, and every power demands a cost.
+            </p>
+          </article>
+
+          <!-- Actions -->
+          <div class="flex gap-6 pt-6">
+            <a
+              href="book/TOC.html"
+              class="px-6 py-3 border border-indigo-400 text-indigo-300 hover:bg-indigo-500 hover:text-white transition rounded-sm"
+            >
+              Begin Reading
+            </a>
+
+            <a
+              href="about-book.html"
+              class="px-6 py-3 border border-gray-500 text-gray-300 hover:bg-gray-700 transition rounded-sm"
+            >
+              About the Book
+            </a>
+          </div>
+
+        </main>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Typing Animation Script -->
+  <script>
+    const prefersReducedMotion =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function typeText(el, speed = 18) {
+      const text = el.textContent;
+      el.textContent = '';
+      let i = 0;
+
+      function type() {
+        if (i < text.length) {
+          el.textContent += text[i++];
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+
+    if (!prefersReducedMotion) {
+      const elements = document.querySelectorAll('[data-type]');
+      let delay = 0;
+
+      elements.forEach(el => {
+        const length = el.textContent.length;
+        el.style.visibility = 'hidden';
+
+        setTimeout(() => {
+          el.style.visibility = 'visible';
+          typeText(el);
+        }, delay);
+
+        delay += length * 18 + 400;
+      });
+    }
+  </script>
+
+</body>
+</html>

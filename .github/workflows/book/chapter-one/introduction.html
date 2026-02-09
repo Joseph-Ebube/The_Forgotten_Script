@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scene One — The Forgotten Script</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#0b0f1a] font-serif text-[#e7e5df]">
+
+  <!-- FRAME -->
+  <div class="min-h-screen p-[6px] bg-gradient-to-br from-indigo-950 via-[#1a1f3b] to-blue-950">
+    <div class="min-h-full bg-[#0b0f1a] shadow-[inset_0_0_30px_rgba(99,102,241,0.12)] flex flex-col">
+      <!-- HEADER -->
+      <header class="px-6 lg:px-12 xl:px-20 py-4 border-b border-indigo-900 flex items-center justify-between shadow-md">
+        <!-- Logo + Title -->
+        <div class="flex items-center gap-3">
+            <img src="../../images/img1.png" 
+               alt="Book Logo" class="w-10 h-10 object-contain">
+            <h1 class="text-xl tracking-wider text-indigo-300 font-semibold">The Forgotten Script</h1>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex gap-6 text-sm">
+            <a href="../index.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Home</a>
+            <a href="#" class="text-gray-400 hover:text-indigo-300 transition-colors">Progress</a>
+        </nav>
+      </header>
+
+
+      <!-- HEADER -->
+      <header class="px-6 mt-16 py-4 border-b border-indigo-900 flex items-center justify-between">
+        <h1 class="text-xl tracking-wide text-indigo-300">INTRODUCTION</h1>
+        <nav class="flex gap-4 text-sm">
+          <a href="../TOC.html" class="text-gray-400 hover:text-indigo-300">TOC</a>
+          <!--<a href="#progress" class="text-gray-400 hover:text-indigo-300">Progress</a>-->
+        </nav>
+      </header>
+
+      <!-- READING AREA -->
+      <main class="flex-1 overflow-auto px-8 py-12">
+        <div id="reader" class="max-w-3xl mx-auto space-y-12">
+
+          <!-- SCENE CONTENT -->
+          <article id="scene-content" class="space-y-8" data-layout="vertical">
+            <h2 class="text-2xl text-indigo-300">The Ancient Letters & the First Count</h2>
+
+            <p class="text-lg leading-relaxed" data-type>
+              Before the humans forgot, they created a world to remember for them. Not of stone. Not of fire. But of <span class="text-indigo-300">symbols</span>.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              At first, there were only names: names for the sky, names for the earth, names for things that could be touched — and things that could not.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              From those names emerged the <span class="text-indigo-300">Ancients</span>. A came first — Alpha, Aleph, Ayin, Ash, Origin. She stood for beginning — the breath before sound, the spark before thought.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              Beside her stood B — Beta, Beth, Bayt — the letter of house, of shelter, of containment. Then came C, the curve — Gamma, Gimel, Cen — the traveler, the bridge, the one who moves.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              Each letter bore many names, collected across forgotten empires. Together, they became Twenty-Six — not by chance, but by balance. They could join hands and form words, and words formed ideas, and ideas shaped meaning.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              Meaning was their power. But meaning alone could not measure the world. So the humans created counting. At first, there was One. Not a king. Not a god. Just 1 — identity itself.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              Then came 2, because one thing can be seen twice. Then 3, because patterns repeat. Then 4, because space has corners. Numbers did not have names. They did not need them. Each number existed because the one before it allowed it.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              0 appeared quietly — not as nothing, but as absence with meaning. A placeholder. A silence that made others stronger. The numbers multiplied through systems: lines became sums, sums became sequences, sequences became infinite.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              Unlike the letters, numbers did not gather in small councils. They expanded. Where letters asked why, numbers asked how many. And the world grew uneven. Twenty-six voices of meaning stood opposite an endless tide of quantity.
+            </p>
+
+            <p class="text-lg leading-relaxed" data-type>
+              The letters did not fear the numbers. Not yet. They believed the world was large enough for both. But balance, once broken, does not announce itself. It waits. And far beyond the awareness of both races, the humans — their creators — looked away.
+            </p>
+          </article>
+
+          <!-- READING NAVIGATION -->
+          <div class="flex justify-between pt-12">
+            <button id="prev-btn" class="px-4 py-2 bg-gray-700 rounded hover:bg-gray-600">Previous</button>
+            <a href="scene-1.html" class="px-4 py-2 bg-indigo-500 rounded hover:bg-indigo-400 text-white">Next</a>
+          </div>
+
+          <!-- PROGRESS TRACKER 
+          <div id="progress" class="mt-6">
+            <label class="text-sm text-gray-400">Reading Progress</label>
+            <div class="w-full h-2 bg-gray-700 rounded mt-1">
+              <div id="progress-bar" class="h-2 bg-indigo-400 rounded w-0"></div>
+            </div>
+          </div>-->
+
+          <!-- LAYOUT TOGGLE 
+          <div class="mt-6 flex gap-4">
+            <button id="vertical-layout" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm">Vertical</button>
+            <button id="horizontal-layout" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm">Horizontal</button>
+          </div>-->
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Typing Animation + Layout Script -->
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function typeText(el, speed = 5) { // speed up to render immediately
+      const text = el.textContent;
+      el.textContent = text;
+    }
+
+    if (!prefersReducedMotion) {
+      const elements = document.querySelectorAll('[data-type]');
+      elements.forEach(el => el.textContent = el.textContent); // render all immediately
+    }
+
+    // Progress Tracker
+    const reader = document.getElementById('reader');
+    const progressBar = document.getElementById('progress-bar');
+    reader.addEventListener('scroll', () => {
+      const scrollPercent = (reader.scrollTop / (reader.scrollHeight - reader.clientHeight)) * 100;
+      progressBar.style.width = scrollPercent + '%';
+    });
+
+    // Layout Toggle
+    const sceneContent = document.getElementById('scene-content');
+    document.getElementById('vertical-layout').addEventListener('click', () => {
+      sceneContent.setAttribute('data-layout', 'vertical');
+      sceneContent.classList.remove('flex', 'flex-row', 'space-x-8');
+      sceneContent.classList.add('space-y-8');
+    });
+
+    document.getElementById('horizontal-layout').addEventListener('click', () => {
+      sceneContent.setAttribute('data-layout', 'horizontal');
+      sceneContent.classList.remove('space-y-8');
+      sceneContent.classList.add('flex', 'flex-row', 'space-x-8', 'overflow-x-auto', 'snap-x', 'snap-mandatory');
+      Array.from(sceneContent.children).forEach(c => c.classList.add('snap-start'));
+    });
+  </script>
+
+</body>
+</html>

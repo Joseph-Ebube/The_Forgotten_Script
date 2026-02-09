@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Forgotten Script — Reading</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Side border panels */
+    .side-border {
+      position: fixed;
+      top: 0;
+      width: 40px; /* thickness */
+      height: 100%;
+      z-index: 50;
+      pointer-events: none; /* so it doesn't block clicks */
+      transition: transform 0.1s ease-out;
+    }
+    .left-border {
+      left: 0;
+      background: linear-gradient(to bottom, #0b1a40, #08102b);
+    }
+    .right-border {
+      right: 0;
+      background: linear-gradient(to bottom, #0b1a40, #08102b);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f1a] font-serif text-[#e7e5df] relative">
+
+  <!-- LEFT AND RIGHT GRADIENT BORDERS -->
+  <div class="side-border left-border"></div>
+  <div class="side-border right-border"></div>
+
+  <!-- FRAME -->
+  <div class="min-h-screen p-[6px] bg-gradient-to-br from-indigo-950 via-[#0f111f] to-blue-950 relative z-10">
+    <div class="min-h-full bg-[#0b0f1a] text-[#e7e5df] shadow-[inset_0_0_30px_rgba(99,102,241,0.12)] border border-indigo-900 rounded-sm">
+
+      <!-- HEADER -->
+      <header class="px-6 lg:px-12 xl:px-20 py-4 border-b border-indigo-900 flex items-center justify-between shadow-md">
+        <!-- Logo + Title -->
+        <div class="flex items-center gap-3">
+            <img src="../images/img1.png" alt="Book Logo" class="w-10 h-10 object-contain">
+            <h1 class="text-xl tracking-wider text-indigo-300 font-semibold">The Forgotten Script</h1>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex gap-6 text-sm">
+            <a href="../index.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Home</a>
+            <a href="#" class="text-gray-400 hover:text-indigo-300 transition-colors">Progress</a>
+        </nav>
+      </header>
+
+      <!-- MAIN -->
+      <main class="max-w-5xl mx-auto px-[calc(40px+16px)] sm:px-[calc(40px+32px)] lg:px-[calc(40px+64px)] xl:px-[calc(40px+96px)] py-12 space-y-16">
+
+  <!-- READING INTENT -->
+  <section class="space-y-6">
+    <h2 class="text-3xl text-indigo-300 font-medium tracking-wide">Begin Reading</h2>
+    <p class="text-lg text-[#d6d3cb] leading-relaxed">
+      This story unfolds in chapters. Each chapter is crafted to be read quietly,  
+      but discussed freely when you choose. Every chapter carries weight,  
+      and every word demands attention.
+    </p>
+  </section>
+
+  <!-- TABLE OF CONTENTS -->
+  <section class="space-y-8">
+    <h3 class="text-xl tracking-wide text-indigo-200 font-medium">Chapters</h3>
+
+    <ul class="space-y-6">
+
+      <!-- UNLOCKED CHAPTER -->
+      <li class="border border-indigo-700 rounded-md hover:border-indigo-400 transition-all shadow-md hover:shadow-lg">
+        <a href="chapter-one/introduction.html" class="block px-6 py-5 hover:bg-indigo-900/30 transition-colors rounded-md">
+          <span class="block text-indigo-300 text-lg font-semibold tracking-wide">Introduction</span>
+          <span class="block text-sm text-gray-400">The Ancient Letters & the First Count</span>
+        </a>
+      </li>
+
+      <!-- LOCKED CHAPTER -->
+      <li class="border border-indigo-900 rounded-md opacity-40 cursor-not-allowed">
+        <div class="block px-6 py-5 rounded-md bg-[#0b0f1a]/80">
+          <span class="block text-gray-500 text-lg font-medium tracking-wide">Chapter One</span>
+          <span class="block text-sm text-gray-600">Locked — Coming Soon</span>
+        </div>
+      </li>
+
+      <!-- SAMPLE FUTURE CHAPTER -->
+      <li class="border border-indigo-900 rounded-md opacity-40 cursor-not-allowed">
+        <div class="block px-6 py-5 rounded-md bg-[#0b0f1a]/80">
+          <span class="block text-gray-500 text-lg font-medium tracking-wide">Chapter Two</span>
+          <span class="block text-sm text-gray-600">Locked — Coming Soon</span>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+</main>
+
+    </div>
+  </div>
+
+  <!-- SCROLL ANIMATION SCRIPT -->
+  <script>
+    const leftBorder = document.querySelector('.left-border');
+    const rightBorder = document.querySelector('.right-border');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      // subtle parallax effect
+      leftBorder.style.transform = `translateY(${scrollY * 0.2}px)`;
+      rightBorder.style.transform = `translateY(${scrollY * 0.2}px)`;
+    });
+  </script>
+
+</body>
+</html>
